@@ -285,8 +285,12 @@ object(One)#1 () {
 
 ## Usage With Custom OnReady Method
 
-If more complex operations are needed to instantiate a new object then it would
-be better done in an objects `OnReady` method.
+When the Prototype constructor finishes it calls the `OnReady` method on that object.
+If more complex operations are needed to instantiate a new object then this would be
+a good place to do that.
+
+OnReady methods take a single ConstructArgs argument that contains the Input, Defaults,
+Flags from the original point of construction.
 
 ```php
 use Nether\Object\Datastore;
