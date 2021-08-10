@@ -18,7 +18,7 @@ back a number as string and it will continue to be so after this.
 
 ```php
 $RowFromDB = [
-	'user_id'    => '1',
+	'user_id'	=> '1',
 	'user_name'  => 'bob',
 	'user_email' => 'bmajdak-at-php-dot-net',
 	'user_title' => 'Chief Iconoclast'
@@ -34,10 +34,10 @@ var_dump(new User($RowFromDB));
 
 ```
 object(User)#1 (4) {
-	["user_id"] => string(1) "1"
-	["user_name"] => string(3) "bob"
-	["user_email"] => string(22) "bmajdak-at-php-dot-net"
-	["user_title"] => string(16) "Chief Iconoclast"
+	["user_id"]=> string(1) "1"
+	["user_name"]=> string(3) "bob"
+	["user_email"]=> string(22) "bmajdak-at-php-dot-net"
+	["user_title"]=> string(16) "Chief Iconoclast"
 }
 ```
 
@@ -66,10 +66,10 @@ var_dump(new User($RowFromDB));
 
 ```
 object(User)#2 (4) {
-	["user_id"] => int(1)
-	["user_name"] => string(3) "bob"
-	["user_email"] => string(22) "bmajdak-at-php-dot-net"
-	["user_title"] => string(16) "Chief Iconoclast"
+	["user_id"]=> int(1)
+	["user_name"]=> string(3) "bob"
+	["user_email"]=> string(22) "bmajdak-at-php-dot-net"
+	["user_title"]=> string(16) "Chief Iconoclast"
 }
 ```
 
@@ -105,10 +105,10 @@ var_dump(new User($RowFromDB));
 
 ```
 object(User)#3 (4) {
-	["ID"] => int(1)
-	["Name"] => string(3) "bob"
-	["Email"] => string(22) "bmajdak-at-php-dot-net"
-	["Title"] => string(16) "Chief Iconoclast"
+	["ID"]=> int(1)
+	["Name"]=> string(3) "bob"
+	["Email"]=> string(22) "bmajdak-at-php-dot-net"
+	["Title"]=> string(16) "Chief Iconoclast"
 }
 ```
 
@@ -151,19 +151,19 @@ var_dump(new User($RowFromDB, $Defaults));
 
 ```
 object(User)#4 (4) {
-	["ID"] => int(1)
-	["Name"] => string(3) "bob"
-	["Email"] => string(22) "bmajdak-at-php-dot-net"
-	["Title"] => string(16) "Chief Iconoclast"
-	["Status"] => uninitialized(string)
+	["ID"]=> int(1)
+	["Name"]=> string(3) "bob"
+	["Email"]=> string(22) "bmajdak-at-php-dot-net"
+	["Title"]=> string(16) "Chief Iconoclast"
+	["Status"]=> uninitialized(string)
 }
 
 object(User)#5 (5) {
-	["ID"] => int(1)
-	["Name"] => string(3) "bob"
-	["Email"] => string(22) "bmajdak-at-php-dot-net"
-	["Title"] => string(16) "Chief Iconoclast"
-	["Status"] => string(13) "Probably Cool"
+	["ID"]=> int(1)
+	["Name"]=> string(3) "bob"
+	["Email"]=> string(22) "bmajdak-at-php-dot-net"
+	["Title"]=> string(16) "Chief Iconoclast"
+	["Status"]=> string(13) "Probably Cool"
 }
 ```
 
@@ -208,24 +208,122 @@ var_dump(new User(
 
 ```
 object(User)#6 (4) {
-	["ID"]         => int(1)
-	["Name"]       => string(3) "bob"
-	["Status"]     => string(13) "Probably Cool"
-	["user_email"] => string(22) "bmajdak-at-php-dot-net"
-	["user_title"] => string(16) "Chief Iconoclast"
+	["ID"]=> int(1)
+	["Name"]=> string(3) "bob"
+	["Status"]=> string(13) "Probably Cool"
+	["user_email"]=> string(22) "bmajdak-at-php-dot-net"
+	["user_title"]=> string(16) "Chief Iconoclast"
 }
 
 object(User)#7 (2) {
-	["ID"]   => int(1)
-	["Name"] => string(3) "bob"
+	["ID"]=> int(1)
+	["Name"]=> string(3) "bob"
 }
 ```
 
 
 
-# Nether\Object\Datastore
+## Usage Auto Instantiating Simple Objects
 
-Provides a collection store so you can do array like things in an object
-oriented manner.
+Properties of object types that do not require anything fancy passed to
+the constructors can be instantiated automatically using an attribute. Anything
+given to the attribute will be passed to the constructor.
 
-;; TODO 2021-08-06
+The first example constructs a new Datastore with no arguments. The second
+example constructs a new Datastore giving it an array of data as its first
+argument.
+
+```php
+use Nether\Object\Prototype;
+use Nether\Object\Meta\PropertyObjectify;
+
+class One
+extends Prototype {
+
+	#[PropertyObjectify]
+	public Nether\Object\Datastore $List;
+
+}
+
+class Two
+extends Prototype {
+
+	#[PropertyObjectify(['one','two','three'])]
+	public Nether\Object\Datastore $List;
+
+}
+
+var_dump(new One);
+var_dump(new Two);
+
+```
+
+```
+object(One)#1 () {
+	["List"]=> object(Nether\Object\Datastore)#5 (5) {
+		["Data":protected]=> array(0) {
+		}
+	}
+}
+```
+
+```
+object(One)#1 () {
+	["List"]=> object(Nether\Object\Datastore)#5 (5) {
+		["Data":protected]=> array(3) {
+			[0]=> string(3) "one"
+			[1]=> string(3) "two"
+			[2]=> string(5) "three"
+		}
+	}
+}
+```
+
+
+
+## Usage With Custom OnReady Method
+
+If more complex operations are needed to instantiate a new object then it would
+be better done in an objects `OnReady` method.
+
+```php
+use Nether\Object\Datastore;
+use Nether\Object\Prototype;
+use Nether\Object\Prototype\ConstructArgs;
+
+class Three
+extends Prototype {
+
+	public Datastore
+	$List;
+
+	protected function
+	OnReady(ConstructArgs $Args):
+	void {
+
+		// build a new list, filter some values out, and sort it.
+
+		$this->List = (
+			(new Datastore([ 'one', 'two', 'three', 'four' ]))
+			->Filter(fn($Val)=> ($Val !== 'three'))
+			->Sort(fn($A, $B)=> ($A <=> $B))
+		);
+
+		return;
+	}
+
+}
+```
+
+```
+object(One)#1 () {
+	["List"]=> object(Nether\Object\Datastore)#5 (5) {
+		["Data":protected]=> array(3) {
+			[3]=> string(4) "four"
+			[0]=> string(3) "one"
+			[1]=> string(3) "two"
+		}
+	}
+}
+```
+
