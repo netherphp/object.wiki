@@ -14,7 +14,9 @@ $Object = new Nether\Object\Prototype(
 
 Without any properties, attributes, or additional arguments, you get an object
 back with the properties you asked it to have. Here you can see MySQL gave us
-back a number as string and it will continue to be so after this.
+back a number as string and it will continue to be so after this. The result
+is basically if you had just done `(object)$array` except you get an object of
+the class if your choosing this way.
 
 ```php
 $RowFromDB = [
