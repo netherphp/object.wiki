@@ -1,0 +1,1 @@
+This is the old Mapped object that uses a static PropertyMap.
