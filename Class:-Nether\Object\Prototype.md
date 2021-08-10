@@ -290,7 +290,7 @@ If more complex operations are needed to instantiate a new object then this woul
 a good place to do that.
 
 OnReady methods take a single ConstructArgs argument that contains the Input, Defaults,
-Flags from the original point of construction.
+and Flags from the original point of construction.
 
 ```php
 use Nether\Object\Datastore;
