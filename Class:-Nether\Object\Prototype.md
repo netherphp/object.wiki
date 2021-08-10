@@ -34,25 +34,25 @@ $User = new User([
 
 # Usage With Attributes
 
-With attributes you can add schema translation. Imagine your crappy database structure that you never want to actually read and write. Dump it on your constructor and any properties with the PropertySource attribute will get filled by translation.
+With attributes you can add schema translation. Imagine your crappy database structure that you never want to actually read and write. Dump it on your constructor and any properties with the PropertyOrigin attribute will get filled by translation.
 
 ```php
 class User
 extends Nether\Object\Mapped2 {
 
-	#[Nether\Object\Meta\PropertySource('user_id')]
+	#[Nether\Object\Meta\PropertyOrigin('user_id')]
 	public int
 	$ID = 0;
 
-	#[Nether\Object\Meta\PropertySource('user_name')]
+	#[Nether\Object\Meta\PropertyOrigin('user_name')]
 	public ?string
 	$Name = NULL;
 
-	#[Nether\Object\Meta\PropertySource('user_email')]
+	#[Nether\Object\Meta\PropertyOrigin('user_email')]
 	public ?string
 	$Email = NULL;
 
-	#[Nether\Object\Meta\PropertySource('user_title')]
+	#[Nether\Object\Meta\PropertyOrigin('user_title')]
 	public ?string
 	$Title = NULL;
 
@@ -89,7 +89,7 @@ The third argument to the constructor is a flagset that can change some of the b
 $User = new User(
 	$RowFromDB,
 	$Defaults,
-	Nether\Object\ObjectFlags::StrictInput
+	Nether\Object\Prototype\Flags::StrictInput
 );
 
 // there is a flag for if your $Defaults array contains extra data as well.
@@ -97,6 +97,6 @@ $User = new User(
 $User = new User(
 	$RowFromDB,
 	$Defaults,
-	Nether\Object\ObjectFlags::StrictDefault
+	Nether\Object\Prototype\Flags::StrictDefault
 );
 ```
