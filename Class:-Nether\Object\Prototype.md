@@ -1,8 +1,6 @@
-# Nether Object
+The Nether Prototype Class provides a base for defining child classes having some common things done automatically for you via descriptor attributes. It's primary purpose is to take an array or object of unknown type and fit it into a class that is known, something like an StdClass you got from json_encode. It can also remap properties and handle instantiating simple object properties.
 
-[![Build Status](https://travis-ci.org/netherphp/object.svg?branch=master)](https://travis-ci.org/netherphp/object)  [![Packagist](https://img.shields.io/packagist/v/netherphp/object.svg)](https://packagist.org/packages/netherphp/object) [![Packagist](https://img.shields.io/packagist/dt/netherphp/object.svg)](https://packagist.org/packages/netherphp/object)
-
-This package provides a self-sealing stem object capable of translating schemas and ensuring that properties exist and have default values assigned that you may want different than ones hard coded in your class definition.
+To use this class, simply extend it and apply any attributes needed.
 
 # Usage Without Attributes
 
