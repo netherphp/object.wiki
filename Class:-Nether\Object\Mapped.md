@@ -5,7 +5,7 @@ This class provides built in schema translation and default property filling. Us
 
 ```php
 $Object = new Nether\Object\Prototype(
-	array|object|null $Input,
+	array|object|null $Mapped,
 	array|object|null $Defaults,
 	array|null $Options
 );
