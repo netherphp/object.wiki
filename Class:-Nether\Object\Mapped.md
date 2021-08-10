@@ -4,6 +4,14 @@
 This class provides built in schema translation and default property filling. Using the colon syntax on the destination names the class will handle typecasting those properties into those types for you automatically. Typecasting only works with the core PHP primitive types.
 
 ```php
+$Object = new Nether\Object\Prototype(
+	array|object|null $Input,
+	array|object|null $Defaults,
+	array|null $Options
+);
+```
+
+```php
 $RowFromDB = [
 	'user_id'=> '1',
 	'user_name'=> 'bob',
