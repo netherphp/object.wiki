@@ -1,7 +1,7 @@
-> NOTE: THIS CLASS IS DEPRECATED.
+> **NOTE: THIS CLASS IS DEPRECATED.**\
 > It is preferred that Nether\Object\Prototype is used instead.
 
-This is the old Mapped object that uses a static PropertyMap to define the schema translation aspect.
+This class provides built in schema translation and default property filling.
 
 ```php
 $RowFromDB = [
