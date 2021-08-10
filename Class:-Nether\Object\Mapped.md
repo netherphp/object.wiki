@@ -16,13 +16,6 @@ $Object = new Nether\Object\Mapped(
 ## Usage With PropertyMap
 
 ```php
-$RowFromDB = [
-	'user_id'=> '1',
-	'user_name'=> 'bob',
-	'user_email'=> 'bmajdak-at-php-dot-net',
-	'user_title'=> 'Chief Iconoclast'
-];
-
 class User
 extends Nether\Object\Mapped {
 
@@ -35,6 +28,13 @@ extends Nether\Object\Mapped {
 	];
 
 }
+
+$RowFromDB = [
+	'user_id'    => '1',
+	'user_name'  => 'bob',
+	'user_email' => 'bmajdak-at-php-dot-net',
+	'user_title' => 'Chief Iconoclast'
+];
 
 var_dump(new User($RowFromDB));
 ```
@@ -57,7 +57,7 @@ In this example our MySQL data had no user_status field.
 
 ```php
 class User
-extends Nether\Object\Prototype {
+extends Nether\Object\Mapped {
 
 	static protected
 	$PropertyMap = [
@@ -69,6 +69,13 @@ extends Nether\Object\Prototype {
 	];
 
 }
+
+$RowFromDB = [
+	'user_id'    => '1',
+	'user_name'  => 'bob',
+	'user_email' => 'bmajdak-at-php-dot-net',
+	'user_title' => 'Chief Iconoclast'
+];
 
 $Defaults = [
 	'Status' => 'Probably Cool'
@@ -84,7 +91,6 @@ object(User)#4 (4) {
 	["Name"]=> string(3) "bob"
 	["Email"]=> string(22) "bmajdak-at-php-dot-net"
 	["Title"]=> string(16) "Chief Iconoclast"
-	["Status"]=> uninitialized(string)
 }
 
 object(User)#5 (5) {
