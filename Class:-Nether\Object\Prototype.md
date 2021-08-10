@@ -18,10 +18,10 @@ back a number as string and it will continue to be so after this.
 
 ```php
 $RowFromDB = [
-	'user_id'	=> '1',
-	'user_name'  => 'bob',
-	'user_email' => 'bmajdak-at-php-dot-net',
-	'user_title' => 'Chief Iconoclast'
+	'user_id'=> '1',
+	'user_name'=> 'bob',
+	'user_email'=> 'bmajdak-at-php-dot-net',
+	'user_title'=> 'Chief Iconoclast'
 ];
 
 class User
