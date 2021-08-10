@@ -19,17 +19,17 @@ is basically if you had just done `(object)$array` except you get an object of
 the class of choice, in this case User.
 
 ```php
+class User
+extends Nether\Object\Prototype {
+
+}
+
 $RowFromDB = [
 	'user_id'=> '1',
 	'user_name'=> 'bob',
 	'user_email'=> 'bmajdak-at-php-dot-net',
 	'user_title'=> 'Chief Iconoclast'
 ];
-
-class User
-extends Nether\Object\Prototype {
-
-}
 
 var_dump(new User($RowFromDB));
 ```
