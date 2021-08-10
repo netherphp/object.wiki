@@ -8,7 +8,7 @@ Without any attributes or additional arguments you get an object back with the p
 
 ```php
 class User
-extends Nether\Object\Mapped2 {
+extends Nether\Object\Prototype {
 
 	public int
 	$ID = 0;
@@ -38,7 +38,7 @@ With attributes you can add schema translation. Imagine your crappy database str
 
 ```php
 class User
-extends Nether\Object\Mapped2 {
+extends Nether\Object\Prototype {
 
 	#[Nether\Object\Meta\PropertyOrigin('user_id')]
 	public int
@@ -100,3 +100,4 @@ $User = new User(
 	Nether\Object\Prototype\Flags::StrictDefault
 );
 ```
+
