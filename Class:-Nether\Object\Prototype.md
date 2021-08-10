@@ -203,7 +203,7 @@ var_dump(new User(
 var_dump(new User(
 	$RowFromDB,
 	$Defaults,
-	(Prototype\Flags::StrictInput | Prototype\Flags::StrictDefault)
+	(Flags::StrictInput | Flags::StrictDefault)
 ));
 
 ```
