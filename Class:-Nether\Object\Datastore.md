@@ -14,11 +14,8 @@ var_dump($Data);
 
 ```
 object(Nether\Object\Datastore)#3 (3) {
-  ["One"]=>
-  string(12) "The Number 1"
-  ["Two"]=>
-  string(12) "The Number 2"
-  ["Three"]=>
-  string(12) "The Number 3"
+  ["One"]=> string(12) "The Number 1"
+  ["Two"]=> string(12) "The Number 2"
+  ["Three"]=> string(12) "The Number 3"
 }
 ```
