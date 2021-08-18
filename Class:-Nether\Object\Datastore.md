@@ -27,8 +27,6 @@ Nether\Object\Datastore Object
 )
 ```
 
-
-
 ```php
 var_dump($Data['Captain']);
 
@@ -55,7 +53,7 @@ Return how many items are in this dataset.
 
 ## `Each(callable $Func, ?array $Argv)`
 
-* `$Func(mixed $Value, mixed $Key, Datastore $self, ...): void`
+* `$Func(mixed $Value, mixed $Key, Datastore $Data, ...): void`
 
 Run this function once for every item in this dataset. If additional arguments
 are supplied they will be added. Best for just looping over the dataset when
@@ -87,3 +85,132 @@ Returns if the value specified is found in the dataset.
 Returns a new array with fresh indexing via array_values().
 
 
+
+# Manipulation API
+
+## `Accumulate(mixed $Initial, callable $Func): mixed`
+
+* `$Func(mixed $Carry, mixed $Value): mixed`
+
+Relay an initial value through the entire array and get the result. Basically
+the telephone game. The callable should return a value that then gets passed to the next item in that array.
+
+
+## `Clear(): self`
+
+Dump the dataset, starting anew.
+
+
+## `Distill(callable $Func): Datastore`
+
+* `$Func(mixed $Val): bool`
+* See Also: Filter()
+
+Return a new Datastore that is the result of filtering this one with the
+specified callable. The callable gets the current item in question and should
+return TRUE to keep this item or FALSE to filter it out.
+
+
+## `Filter(callable $Func): self`
+
+* `$Func(mixed $Val): bool`
+* See Also: Distill()
+
+Modify this Datastore filtering the data with the specified callable. The
+callable gets the current item in question and should return TRUE to keep
+this item or FALSE to filter it out.
+
+
+## `Map(callable $Func): Datastore`
+
+* `$Func(mixed $Val): mixed`
+* See Also: Remap()
+
+Return a new Datastore that is the result of mapping this one via array_map.
+Can be used to simplify or replace items in the dataset. The callable gets the
+current item and should return what that item should be after this.
+
+
+## `Pop(): mixed`
+
+Removes then returns the last item in the dataset.
+
+
+## `Push(mixed $Val, mixed $Key=NULL)`
+
+* See Also: Shove()
+
+Add a new item to the end of this dataset. If a key is specified it will be
+set under that key rather than appended.
+
+
+## `Reindex(): self`
+
+* See Also: Revalue()
+
+Reindexes this dataset to remove any gaps from the numeric keys. String keys
+are preserved as they were.
+
+
+## `Remap(callable $Func): self`
+
+* `$Func(mixed $Val): mixed`
+* See Also: Map()
+
+Modify this Datastore to be the result of mapping it via array_map.
+Can be used to simplify or replace items in the dataset. The callable gets the
+current item and should return what that item should be after this.
+
+
+## `Remove(mixed $Key): self`
+
+Remove the specified item from the dataset.
+
+
+## `Revalue(): self`
+
+* See Also: Values()
+
+Renumbers the entire dataset using array_values. Removes all gaps in numbering
+and all keys will be numeric.
+
+
+## `Shove(mixed $Key, mixed $Value): self`
+
+* See Also: Push()
+
+Store this value under this key.
+
+
+## `Shuffle(): self`
+
+Randomize this dataset in-place.
+
+
+## `Shift(): mixed`
+
+Shifts the first item off the dataset and returns it.
+
+
+## `Sort(callable $Func)`
+
+* `$Func(mixed $A, mixed $B): int`
+
+Sorts this dataset using the given function.
+
+
+## `Unshift(mixed $Value)`
+
+Prepends the given value to the beginning of the dataset.
+
+
+
+# Merging API
+
+// todo - documentation
+
+
+
+# File API
+
+// todo - documentation
