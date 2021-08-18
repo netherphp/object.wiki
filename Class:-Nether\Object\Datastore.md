@@ -20,3 +20,26 @@ Nether\Object\Datastore Object
     [Science Officer] => Jadzia Dax
 )
 ```
+
+On the surface Datastore objects can be treated like normal arrays...
+
+```php
+foreach($Data as $Key => $Val)
+printf('%s: %s%s', $Key, $Val, PHP_EOL);
+```
+
+```
+Captain: Benjamin Sisko
+Chief Engineer: Miles O'Brien
+Science Officer: Jadzia Dax
+```
+
+Including direct key access...
+
+```php
+var_dump($Data['Captain']);
+```
+
+```
+string(14) "Benjamin Sisko"
+```
