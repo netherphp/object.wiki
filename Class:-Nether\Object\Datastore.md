@@ -1,4 +1,6 @@
-This class is a wrapper for arrays to allow datasets to be treated as both arrays and objects with chainable helper methods.
+This class is a wrapper for arrays to allow datasets to be treated as both arrays and objects with chainable helper methods. To start with you give it an array of data you want to work with, or nothing for an empty dataset.
+
+# Array Access / Iterator
 
 ```php
 $Dataset = [
