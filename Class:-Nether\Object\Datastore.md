@@ -42,6 +42,6 @@ Science Officer: Jadzia Dax
 
 
 
-# Object API
+# General Methods
 
-// todo
+## Count(): int
