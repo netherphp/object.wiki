@@ -26,24 +26,18 @@ Nether\Object\Datastore Object
 On the surface Datastore objects can be treated like normal arrays...
 
 ```php
+var_dump($Data['Captain']);
+
 foreach($Data as $Key => $Val)
 printf('%s: %s%s', $Key, $Val, PHP_EOL);
 ```
 
 ```
+string(14) "Benjamin Sisko"
+
 Captain: Benjamin Sisko
 Chief Engineer: Miles O'Brien
 Science Officer: Jadzia Dax
-```
-
-Including direct key access...
-
-```php
-var_dump($Data['Captain']);
-```
-
-```
-string(14) "Benjamin Sisko"
 ```
 
 
