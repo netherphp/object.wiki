@@ -9,16 +9,14 @@ $Dataset = [
 
 $Data = new Nether\Object\Datastore($Dataset);
 
-var_dump($Data);
+print_r($Data);
 ```
 
 ```
-object(Nether\Object\Datastore)#3 (3) {
-  ["Captain"]=>
-  string(14) "Benjamin Sisko"
-  ["Chief Engineer"]=>
-  string(13) "Miles O'Brien"
-  ["Science Officer"]=>
-  string(10) "Jadzia Dax"
-}
+Nether\Object\Datastore Object
+(
+    [Captain] => Benjamin Sisko
+    [Chief Engineer] => Miles O'Brien
+    [Science Officer] => Jadzia Dax
+)
 ```
