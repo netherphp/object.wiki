@@ -133,30 +133,13 @@ Returns a new array with fresh indexing via `array_values`.
 
 # Manipulation API
 
-### `Accumulate(mixed $Initial, callable $Func): mixed`
-
-* `$Func(mixed $Carry, mixed $Value): mixed`
-
-Relay an initial value through the entire array and get the result. Basically the telephone game. The callable should return a value that then gets passed to the next item in that array.
-
-The trick to remembering the argument order for both the API call and the callback function is to remember they are the same. So if you can remember that the callback's first argument is the accumulator, then remember the API call's first argument is the initial value.
+## Chainable Methods
 
 ---
 
 ### `Clear(): self`
 
 Dump the dataset, starting anew.
-
----
-
-### `Distill(callable $Func): Datastore`
-
-* `$Func(mixed $Val): bool`
-* See Also: Filter()
-
-Return a new Datastore that is the result of filtering this one with the
-specified callable. The callable gets the current item in question and should
-return TRUE to keep this item or FALSE to filter it out.
 
 ---
 
@@ -171,59 +154,7 @@ this item or FALSE to filter it out.
 
 ---
 
-### `Join(string $Delimiter): string`
-
-Collapse this dataset into a string via `join` - you should make sure that your dataset only contains things that PHP will be able to join before doing it, just like you would using `join` or `implode`.
-
----
-
-### `Map(callable $Func): Datastore`
-
-* `$Func(mixed $Val): mixed`
-* See Also: Remap()
-
-Return a new Datastore that is the result of mapping this one via array_map.
-Can be used to simplify or replace items in the dataset. The callable gets the
-current item and should return what that item should be after this.
-
----
-
-### `MapKeys(callable $Func): Datastore`
-
-* `$Func(mixed $Key, mixed $Val, Datastore $Self): array<NewKey, $Value>`
-* See Also: RemapKeys()
-
-This will return a new datastore that can potentially have its data keys completely remapped using the supplied callable. This means you can "move" data from one key to another. Given a dataset that has [ 'One'=>1 ], a callable that consumes this and returns [ 'Uno'=>1 ] will have the data moved, meaning `One` will no longer exist, with `Uno` containing the value.
-
-```php
-$Data = new Nether\Object\Datastore([ 'One'=> 1, 'Two'=> 2 ]);
-$Data->RemapKeys(function(mixed $Key, mixed $Val){
-	$Key = match($Key) {
-		'One'=> 'Uno',
-		'Two'=> 'Dos'
-	};
-
-	return [ $Key=> $Val ];
-});
-
-print_r($Data);
-
-// Nether\Object\Datastore Object
-// (
-//    [Uno] => 1
-//    [Dos] => 2
-// )
-```
-
----
-
-### `Pop(): mixed`
-
-Removes then returns the last item in the dataset.
-
----
-
-### `Push(mixed $Val, mixed $Key=NULL)`
+### `Push(mixed $Val, mixed $Key=NULL): self`
 
 * See Also: Shove()
 
@@ -288,13 +219,7 @@ Randomize this dataset in-place.
 
 ---
 
-### `Shift(): mixed`
-
-Shifts the first item off the dataset and returns it.
-
----
-
-### `Sort(callable $Func)`
+### `Sort(callable $Func): self`
 
 * `$Func(mixed $A, mixed $B): int`
 
@@ -302,9 +227,92 @@ Sorts this dataset using the given function.
 
 ---
 
-### `Unshift(mixed $Value)`
+### `Unshift(mixed $Value): self`
 
 Prepends the given value to the beginning of the dataset.
+
+---
+
+
+
+## Value Returning Methods
+
+### `Accumulate(mixed $Initial, callable $Func): mixed`
+
+* `$Func(mixed $Carry, mixed $Value): mixed`
+
+Relay an initial value through the entire array and get the result. Basically the telephone game. The callable should return a value that then gets passed to the next item in that array.
+
+The trick to remembering the argument order for both the API call and the callback function is to remember they are the same. So if you can remember that the callback's first argument is the accumulator, then remember the API call's first argument is the initial value.
+
+---
+
+### `Distill(callable $Func): Datastore`
+
+* `$Func(mixed $Val): bool`
+* See Also: Filter()
+
+Return a new Datastore that is the result of filtering this one with the
+specified callable. The callable gets the current item in question and should
+return TRUE to keep this item or FALSE to filter it out.
+
+---
+
+### `Join(string $Delimiter): string`
+
+Collapse this dataset into a string via `join` - you should make sure that your dataset only contains things that PHP will be able to join before doing it, just like you would using `join` or `implode`.
+
+---
+
+### `Map(callable $Func): Datastore`
+
+* `$Func(mixed $Val): mixed`
+* See Also: Remap()
+
+Return a new Datastore that is the result of mapping this one via array_map.
+Can be used to simplify or replace items in the dataset. The callable gets the
+current item and should return what that item should be after this.
+
+---
+
+### `MapKeys(callable $Func): Datastore`
+
+* `$Func(mixed $Key, mixed $Val, Datastore $Self): array<NewKey, $Value>`
+* See Also: RemapKeys()
+
+This will return a new datastore that can potentially have its data keys completely remapped using the supplied callable. This means you can "move" data from one key to another. Given a dataset that has [ 'One'=>1 ], a callable that consumes this and returns [ 'Uno'=>1 ] will have the data moved, meaning `One` will no longer exist, with `Uno` containing the value.
+
+```php
+$Data = new Nether\Object\Datastore([ 'One'=> 1, 'Two'=> 2 ]);
+$Data->RemapKeys(function(mixed $Key, mixed $Val){
+	$Key = match($Key) {
+		'One'=> 'Uno',
+		'Two'=> 'Dos'
+	};
+
+	return [ $Key=> $Val ];
+});
+
+print_r($Data);
+
+// Nether\Object\Datastore Object
+// (
+//    [Uno] => 1
+//    [Dos] => 2
+// )
+```
+
+---
+
+### `Pop(): mixed`
+
+Removes then returns the last item in the dataset.
+
+---
+
+### `Shift(): mixed`
+
+Shifts the first item off the dataset and returns it.
 
 ---
 
@@ -320,16 +328,25 @@ Prepends the given value to the beginning of the dataset.
 
 # File API
 
-### `Read(string $Filename)`
+### `Read(string $Filename): self`
 
 Read a file into this datastore. It supports files of two formats: JSON and PHP's Serialize having been written to disk.
 
 ---
 
-### `Write(string $Filename)`
+### `Write(string $Filename): self`
 
 Write the contents of this datastore to disk. By default it will write a dump of PHP's Serialise, but if the filename ends with `.json` or you manually set the format to JSON then it writes JSON.
 
 ---
 
+### `GetFormat(): int`
+### `SetFormat(int $Format): self`
+
+There are two supported which are class constants.
+
+* `Datastore::FormatPHP = 1`
+* `Datastore::FormatJSON = 2`
+
+---
 
