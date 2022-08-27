@@ -2,7 +2,7 @@ The Prototype Object a self-sealing stem object capable of translating schemas
 and ensuring that properties exist with default values if needed. Using this
 class as the parent enables the attribute based functionality all the way down.
 
-```php
+```dart
 $Object = new Nether\Object\Prototype(
 	array|object|null $Input,
 	array|object|null $Defaults,
@@ -18,7 +18,7 @@ back a number as string and it will continue to be so after this. The result
 is basically if you had just done `(object)$array` except you get an object of
 the class of choice, in this case User.
 
-```php
+```dart
 class User
 extends Nether\Object\Prototype {
 
@@ -52,7 +52,7 @@ to typecast the value for you. In the example where MySQL gave us back a string
 numeral '1' which will then be casted to `(int)'1'` for you. Only the core PHP
 types can be casted - `mixed` and classes/interfaces currently cannot be.
 
-```php
+```dart
 class User
 extends Nether\Object\Prototype {
 
@@ -84,7 +84,7 @@ table, and now you are stuck having to type that snake-case crap the rest
 of your life. Using attributes the input data can be remapped to an API that
 will not damage your calm. Technically this makes it half of an ORM.
 
-```php
+```dart
 class User
 extends Nether\Object\Prototype {
 
@@ -122,7 +122,7 @@ The second argument to the constructor is an array of default values that
 should be filled into the object if the data source was missing something.
 In this example our MySQL data had no user_status field.
 
-```php
+```dart
 class User
 extends Nether\Object\Prototype {
 
@@ -179,7 +179,7 @@ mapped in the class the additional ones will be added on the fly, which makes
 them both public and mixed type. Using the Strict flags you can have it only
 include the properties that are hardcoded into the class definition.
 
-```php
+```dart
 use Nether\Object\Prototype;
 use Nether\Object\Prototype\Flags;
 use Nether\Object\Meta\PropertyOrigin;
@@ -235,7 +235,7 @@ The first example constructs a new Datastore with no arguments. The second
 example constructs a new Datastore giving it an array of data as its first
 argument.
 
-```php
+```dart
 use Nether\Object\Prototype;
 use Nether\Object\Meta\PropertyObjectify;
 
@@ -292,7 +292,7 @@ a good place to do that.
 OnReady methods take a single ConstructArgs argument that contains the Input, Defaults,
 and Flags from the original point of construction.
 
-```php
+```dart
 use Nether\Object\Datastore;
 use Nether\Object\Prototype;
 use Nether\Object\Prototype\ConstructArgs;
